@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bldtgi76r3v8n"]
+
+[ext_resource type="Script" uid="uid://by3i52lrxor4r" path="res://Scenes/Hand.gd" id="1_0xaq6"]
+[ext_resource type="PackedScene" uid="uid://gntqggtdiro2" path="res://Scenes/Cards/AttackCard.tscn" id="2_q1mbt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xaq6"]
+radius = 1000.0
+
+[node name="Hand" type="Node2D" unique_id=593802313]
+script = ExtResource("1_0xaq6")
+
+[node name="TestCard" parent="." unique_id=114973814 instance=ExtResource("2_q1mbt")]
+visible = false
+position = Vector2(0, -1000)
+
+[node name="DebugShape" type="CollisionShape2D" parent="." unique_id=941698790]
+shape = SubResource("CircleShape2D_0xaq6")

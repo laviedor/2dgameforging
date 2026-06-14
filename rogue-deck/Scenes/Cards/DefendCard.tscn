@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bs6u8q4virtw0"]
+
+[ext_resource type="Script" uid="uid://dd24k3srd1pos" path="res://Scenes/Cards/UsuableCard.gd" id="1_sl2jx"]
+[ext_resource type="PackedScene" uid="uid://cqx60qwil1uu" path="res://Scenes/Cards/card.tscn" id="1_xltvw"]
+[ext_resource type="Texture2D" uid="uid://b5ymt75ion6n5" path="res://SpriteSave/beastface2.png" id="3_7o53w"]
+[ext_resource type="Script" uid="uid://r0ihpklvref7" path="res://Scenes/Cards/DeffendAction.gd" id="4_7o53w"]
+
+[node name="DefendCard" type="Node2D" unique_id=617724849 node_paths=PackedStringArray("action")]
+script = ExtResource("1_sl2jx")
+action = NodePath("DeffendAction")
+
+[node name="Card" parent="." unique_id=1089683853 node_paths=PackedStringArray("card_image") instance=ExtResource("1_xltvw")]
+card_name = "짐승얼굴무늬 기와"
+card_description = "방어+1"
+card_image = NodePath("../CardImage")
+
+[node name="CardImage" type="Sprite2D" parent="." unique_id=155539630]
+position = Vector2(2.861023e-06, -14.999998)
+scale = Vector2(1.0000001, 1.4375)
+texture = ExtResource("3_7o53w")
+
+[node name="DeffendAction" type="Node2D" parent="." unique_id=366265039]
+script = ExtResource("4_7o53w")
+
+[connection signal="mouse_entered" from="Card" to="." method="_on_card_mouse_entered"]
+[connection signal="mouse_exited" from="Card" to="." method="_on_card_mouse_exited"]

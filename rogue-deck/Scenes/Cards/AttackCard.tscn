@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://gntqggtdiro2"]
+
+[ext_resource type="Script" uid="uid://dd24k3srd1pos" path="res://Scenes/Cards/UsuableCard.gd" id="1_gn41f"]
+[ext_resource type="PackedScene" uid="uid://cqx60qwil1uu" path="res://Scenes/Cards/card.tscn" id="1_iq2tp"]
+[ext_resource type="Texture2D" uid="uid://d4iolh75agksa" path="res://SpriteSave/Tiger and GGachi.png" id="2_nkpat"]
+[ext_resource type="Script" uid="uid://7wcl1ekfhohw" path="res://Scenes/Cards/AttackAction.gd" id="4_mx00q"]
+
+[node name="AttackCard" type="Node2D" unique_id=114973814 node_paths=PackedStringArray("action")]
+script = ExtResource("1_gn41f")
+action = NodePath("AttackAction")
+
+[node name="Card" parent="." unique_id=1089683853 node_paths=PackedStringArray("card_image") instance=ExtResource("1_iq2tp")]
+card_name = "까치와 호랑이"
+card_description = "피해+1"
+card_image = NodePath("../CardImage")
+
+[node name="CardImage" type="Sprite2D" parent="." unique_id=654231288]
+position = Vector2(8.34465e-07, -15.000001)
+scale = Vector2(0.5333333, 0.45999998)
+texture = ExtResource("2_nkpat")
+
+[node name="AttackAction" type="Node2D" parent="." unique_id=700318255]
+script = ExtResource("4_mx00q")
+
+[connection signal="mouse_entered" from="Card" to="." method="_on_card_mouse_entered"]
+[connection signal="mouse_exited" from="Card" to="." method="_on_card_mouse_exited"]

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dyq4cliypvs05"]
+
+[ext_resource type="Script" uid="uid://yd31ix2dxa3a" path="res://deck_n_hand.gd" id="1_8mxkn"]
+[ext_resource type="PackedScene" uid="uid://bldtgi76r3v8n" path="res://Scenes/Hand.tscn" id="2_1rxpl"]
+
+[node name="DeckHand" type="Node2D" unique_id=1167631958]
+script = ExtResource("1_8mxkn")
+
+[node name="Hand" parent="." unique_id=593802313 instance=ExtResource("2_1rxpl")]
+position = Vector2(320, 1300)
+max_card_spread_angle = 2.5
+
+[node name="Button" type="Button" parent="." unique_id=543474467]
+offset_right = 180.0
+offset_bottom = 50.0
+text = "+ Attack Card"
+
+[node name="Button2" type="Button" parent="." unique_id=1888976213]
+offset_top = 56.0
+offset_right = 180.0
+offset_bottom = 106.0
+text = "+ Deffence Card"
+
+[connection signal="card_activated" from="Hand" to="." method="_on_hand_card_activated"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

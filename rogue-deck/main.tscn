@@ -1,0 +1,234 @@
+[gd_scene format=3 uid="uid://jg53ynivcjmu"]
+
+[ext_resource type="Script" uid="uid://vlmqxtheemqn" path="res://main.gd" id="1_1bvp3"]
+[ext_resource type="Script" uid="uid://6rt3damr5lq5" path="res://Character.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dyq4cliypvs05" path="res://deck_n_hand.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://d4i7dlft6s4vx" path="res://SpriteSave/background02.png" id="2_4c57u"]
+[ext_resource type="Script" uid="uid://bavmabbj5ebk0" path="res://GameController.gd" id="2_7mycd"]
+[ext_resource type="Texture2D" uid="uid://c8dxwe0ha86fl" path="res://SpriteSave/money01.png" id="2_kek77"]
+[ext_resource type="Texture2D" uid="uid://g04hjsae5qv1" path="res://SpriteSave/Sprite-0004.png" id="4_272bh"]
+[ext_resource type="Texture2D" uid="uid://cq564goqf1bm3" path="res://SpriteSave/shield Dojagi.png" id="4_lquwl"]
+[ext_resource type="Texture2D" uid="uid://d0qc4kk4sbwd" path="res://SpriteSave/enemy01.png" id="6_272bh"]
+[ext_resource type="Texture2D" uid="uid://bo646bmevukv3" path="res://SpriteSave/bipasword.png" id="7_4c57u"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7mycd"]
+font_size = 50
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lquwl"]
+font_size = 8
+
+[node name="Main" type="Node2D" unique_id=1367233568 node_paths=PackedStringArray("player_character")]
+script = ExtResource("1_1bvp3")
+player_character = NodePath("GameScreen/PlayerCharacter")
+
+[node name="BackGround" type="TextureRect" parent="." unique_id=1663003418]
+z_index = -100
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 1.0
+offset_right = 119.0
+offset_bottom = 61.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5.333333, 6.0000005)
+texture = ExtResource("2_4c57u")
+stretch_mode = 6
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=954021609]
+
+[node name="GameOverOverlay" type="ColorRect" parent="CanvasLayer" unique_id=282115698]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.09411765, 0.101960786, 0.5254902)
+
+[node name="Label" type="Label" parent="CanvasLayer/GameOverOverlay" unique_id=2044438865]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.5
+offset_top = -35.0
+offset_right = 56.5
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "실 패"
+label_settings = SubResource("LabelSettings_7mycd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VictoryOverlay" type="ColorRect" parent="CanvasLayer" unique_id=187728557]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.76862746, 0.14509805, 0.654902)
+
+[node name="Label" type="Label" parent="CanvasLayer/VictoryOverlay" unique_id=514448163]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.5
+offset_top = -35.0
+offset_right = 56.5
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "우 승"
+label_settings = SubResource("LabelSettings_7mycd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=138531600]
+position = Vector2(221.00002, 23)
+scale = Vector2(0.28472018, 0.28175196)
+texture = ExtResource("2_kek77")
+
+[node name="GameController" type="Node2D" parent="." unique_id=952678712]
+script = ExtResource("2_7mycd")
+
+[node name="GameScreen" type="Node2D" parent="." unique_id=1082494627]
+
+[node name="PlayerCharacter" type="Node2D" parent="GameScreen" unique_id=1835823965]
+position = Vector2(-67, 101)
+script = ExtResource("1_h2yge")
+
+[node name="Sprite" type="Sprite2D" parent="GameScreen/PlayerCharacter" unique_id=1313411210]
+position = Vector2(165, 178)
+texture = ExtResource("4_272bh")
+
+[node name="HealthBar" type="ProgressBar" parent="GameScreen/PlayerCharacter" unique_id=1555793110]
+offset_left = 139.0
+offset_top = 148.0
+offset_right = 189.0
+offset_bottom = 152.0
+max_value = 10.0
+step = 1.0
+value = 10.0
+show_percentage = false
+
+[node name="Armor" type="Sprite2D" parent="GameScreen/PlayerCharacter" unique_id=960578776]
+visible = false
+position = Vector2(147, 138)
+texture = ExtResource("4_lquwl")
+
+[node name="Label" type="Label" parent="GameScreen/PlayerCharacter/Armor" unique_id=1547775549]
+offset_left = 5.0
+offset_top = -9.0
+offset_right = 45.0
+offset_bottom = 14.0
+text = "0"
+label_settings = SubResource("LabelSettings_lquwl")
+vertical_alignment = 1
+
+[node name="Attack" type="Sprite2D" parent="GameScreen/PlayerCharacter" unique_id=1989983365]
+visible = false
+position = Vector2(179, 138)
+texture = ExtResource("7_4c57u")
+
+[node name="Label" type="Label" parent="GameScreen/PlayerCharacter/Attack" unique_id=1401699939]
+offset_left = 5.0
+offset_top = -9.0
+offset_right = 45.0
+offset_bottom = 14.0
+text = "0"
+label_settings = SubResource("LabelSettings_lquwl")
+vertical_alignment = 1
+
+[node name="EnemyCharacter" type="Node2D" parent="GameScreen" unique_id=663295514]
+position = Vector2(52, 91)
+script = ExtResource("1_h2yge")
+metadata/_custom_type_script = "uid://6rt3damr5lq5"
+
+[node name="Sprite" type="Sprite2D" parent="GameScreen/EnemyCharacter" unique_id=1871287038]
+position = Vector2(479, 189)
+texture = ExtResource("6_272bh")
+
+[node name="HealthBar" type="ProgressBar" parent="GameScreen/EnemyCharacter" unique_id=121923784]
+offset_left = 455.0
+offset_top = 150.0
+offset_right = 505.0
+offset_bottom = 154.0
+max_value = 10.0
+step = 1.0
+value = 10.0
+show_percentage = false
+
+[node name="Armor" type="Sprite2D" parent="GameScreen/EnemyCharacter" unique_id=2145965613]
+visible = false
+position = Vector2(494, 140)
+texture = ExtResource("4_lquwl")
+
+[node name="Label" type="Label" parent="GameScreen/EnemyCharacter/Armor" unique_id=376703874]
+offset_left = 5.0
+offset_top = -9.0
+offset_right = 45.0
+offset_bottom = 14.0
+text = "0"
+label_settings = SubResource("LabelSettings_lquwl")
+vertical_alignment = 1
+
+[node name="Attack" type="Sprite2D" parent="GameScreen/EnemyCharacter" unique_id=650388095]
+visible = false
+position = Vector2(465, 140)
+texture = ExtResource("7_4c57u")
+
+[node name="Label" type="Label" parent="GameScreen/EnemyCharacter/Attack" unique_id=1886973909]
+offset_left = 5.0
+offset_top = -9.0
+offset_right = 45.0
+offset_bottom = 14.0
+text = "0"
+label_settings = SubResource("LabelSettings_lquwl")
+vertical_alignment = 1
+
+[node name="DeckHand" parent="." unique_id=1167631958 instance=ExtResource("1_ig7tw")]
+
+[node name="InflictOneButton" type="Button" parent="." unique_id=1786276986]
+visible = false
+offset_left = 511.0
+offset_top = 7.0
+offset_right = 633.0
+offset_bottom = 38.0
+text = "take 1 damage"
+
+[node name="InflictThreeButton" type="Button" parent="." unique_id=1069882629]
+visible = false
+offset_left = 512.0
+offset_top = 51.0
+offset_right = 634.0
+offset_bottom = 82.0
+text = "take 3 damage"
+
+[node name="EndTurn" type="Button" parent="." unique_id=1618157652]
+offset_left = 282.0
+offset_top = 6.0
+offset_right = 360.0
+offset_bottom = 37.0
+text = "End Turn"
+
+[node name="ManaAmount" type="Label" parent="." unique_id=546907928]
+offset_left = 242.0
+offset_top = 10.0
+offset_right = 282.0
+offset_bottom = 33.0
+text = "10"
+
+[connection signal="card_activated" from="DeckHand" to="." method="_on_deck_hand_card_activated"]
+[connection signal="pressed" from="InflictOneButton" to="." method="_on_inflict_one_button_pressed"]
+[connection signal="pressed" from="InflictThreeButton" to="." method="_on_inflict_three_button_pressed"]
+[connection signal="pressed" from="EndTurn" to="." method="_on_end_turn_pressed"]
